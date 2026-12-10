@@ -1,10 +1,10 @@
 # web3-dex-automation-suite (Dexflo)
 
-[![CI](https://github.com/MarianC-programing/dexflo/actions/workflows/playwright.yml/badge.svg)](https://github.com/MarianC-programing/dexflo/actions/workflows/playwright.yml) ![gitleaks](https://img.shields.io/badge/protected%20by-gitleaks-blue)
+[![CI](https://github.com/MarianC-programing/Dexflo/actions/workflows/playwright.yml/badge.svg)](https://github.com/MarianC-programing/Dexflo/actions/workflows/playwright.yml) ![gitleaks](https://img.shields.io/badge/protected%20by-gitleaks-blue)
 
 E2E and API testing framework for Web3/DEX DApps: **TypeScript + Playwright Test**, featuring the Page Object Model, deterministic mocking of the EIP-1193 provider (`window.ethereum`), and an optional RPC layer with [viem](https://viem.sh).
 
-The complete plan of phases and architectural decisions is available in [`docs/plan.md`](https://www.google.com/search?q=docs/plan.md).
+The complete plan of phases and architectural decisions is available in [`docs/plan.md`](docs/plan.md).
 
 ## Stack
 
@@ -30,7 +30,7 @@ The complete plan of phases and architectural decisions is available in [`docs/p
 | 10    | Haskell module `dexflo-report` (JUnit-based reporting)                           | ✅     |
 | 11    | Static results dashboard (GitHub Pages)                                          | ✅     |
 
-Phases 8 through 11 are detailed in [`docs/ROADMAP.md`](https://www.google.com/search?q=docs/ROADMAP.md).
+Phases 8 through 11 are detailed in [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
 ## Getting Started
 
@@ -45,30 +45,29 @@ npm run test:web3    # mocked EIP-1193 provider
 npm run test:api     # API clients against deterministic stubs
 npm run test:e2e     # Page Objects against the local sandbox
 npm test             # full test suite
-
 ```
 
 ## Configuration
 
 Copy `.env.example` to `.env` (not tracked by Git). Configuration is type-validated in `src/config/env.ts` and networks in `src/config/networks.ts`:
 
-| Variable                | Default                                              | Usage                                                                  |
-| ----------------------- | ---------------------------------------------------- | ---------------------------------------------------------------------- |
-| `BASE_URL`              | `[https://app.uniswap.org](https://app.uniswap.org)` | Target DApp URL.                                                       |
-| `NETWORK`               | `sepolia`                                            | Network from the catalog (`mainnet`…`sepolia`).                        |
-| `ALLOW_MAINNET`         | `false`                                              | Explicit opt-in for `NETWORK=mainnet`.                                 |
-| `DAPP_TARGET`           | `sandbox`                                            | E2E adapter: `sandbox` (deterministic) · `uniswap` (reference).        |
-| `RPC_URL`               | —                                                    | On-chain RPC; without it, `@web3` contract tests are skipped.          |
-| `PRIVATE_KEY`           | —                                                    | Ephemeral wallet; only for local `RPC_URL` (fork/Anvil); never logged. |
-| `CONTRACTUAL_API`       | disabled                                             | `1`/`true` enables `@api` contract tests against `api.coingecko.com`.  |
-| `HEADLESS`              | `true`                                               | Headless by default (`--headed` overrides it locally).                 |
-| `CI`                    | `false`                                              | Set by Actions: enables retries, workers, and JUnit reporter.          |
-| `TEST_TIMEOUT_MS`       | `45000`                                              | Maximum timeout per test.                                              |
-| `NAVIGATION_TIMEOUT_MS` | `30000`                                              | Navigations (`goto`).                                                  |
-| `ACTION_TIMEOUT_MS`     | `15000`                                              | Actions (click, fill, combo).                                          |
-| `EXPECT_TIMEOUT_MS`     | `10000`                                              | `expect` waits (DOM and network).                                      |
+| Variable                | Default                   | Usage                                                                  |
+| ----------------------- | ------------------------- | ---------------------------------------------------------------------- |
+| `BASE_URL`              | `https://app.uniswap.org` | Target DApp URL.                                                       |
+| `NETWORK`               | `sepolia`                 | Network from the catalog (`mainnet`…`sepolia`).                        |
+| `ALLOW_MAINNET`         | `false`                   | Explicit opt-in for `NETWORK=mainnet`.                                 |
+| `DAPP_TARGET`           | `sandbox`                 | E2E adapter: `sandbox` (deterministic) · `uniswap` (reference).        |
+| `RPC_URL`               | —                         | On-chain RPC; without it, `@web3` contract tests are skipped.          |
+| `PRIVATE_KEY`           | —                         | Ephemeral wallet; only for local `RPC_URL` (fork/Anvil); never logged. |
+| `CONTRACTUAL_API`       | disabled                  | `1`/`true` enables `@api` contract tests against `api.coingecko.com`.  |
+| `HEADLESS`              | `true`                    | Headless by default (`--headed` overrides it locally).                 |
+| `CI`                    | `false`                   | Set by Actions: enables retries, workers, and JUnit reporter.          |
+| `TEST_TIMEOUT_MS`       | `45000`                   | Maximum timeout per test.                                              |
+| `NAVIGATION_TIMEOUT_MS` | `30000`                   | Navigations (`goto`).                                                  |
+| `ACTION_TIMEOUT_MS`     | `15000`                   | Actions (click, fill, combo).                                          |
+| `EXPECT_TIMEOUT_MS`     | `10000`                   | `expect` waits (DOM and network).                                      |
 
-Safe defaults: `NETWORK=sepolia`; `mainnet` requires `ALLOW_MAINNET=true`. `PRIVATE_KEY` is only accepted with a local `RPC_URL` (fork/Anvil), and URLs do not allow embedded credentials. None of these variables are defined in CI (see [CI](https://www.google.com/search?q=%23ci-github-actions)). Details in [`docs/SECURITY.md`](https://www.google.com/search?q=docs/SECURITY.md); session state in [`docs/CONTEXT.md`](https://www.google.com/search?q=docs/CONTEXT.md).
+Safe defaults: `NETWORK=sepolia`; `mainnet` requires `ALLOW_MAINNET=true`. `PRIVATE_KEY` is only accepted with a local `RPC_URL` (fork/Anvil), and URLs do not allow embedded credentials. None of these variables are defined in CI (see [CI](#ci-github-actions)). Details in [`docs/SECURITY.md`](docs/SECURITY.md); session state in [`docs/CONTEXT.md`](docs/CONTEXT.md).
 
 ## CI (GitHub Actions)
 
@@ -80,7 +79,7 @@ Single workflow in `.github/workflows/playwright.yml`; triggers on _push_ and _p
 | `tests`    | `npm ci` → chromium → `npm test` (full suite; retries and JUnit in CI only) |
 | `gitleaks` | secret scanning across full commit history (`fetch-depth: 0`)               |
 
-Enforced policy (details in [`docs/SECURITY.md`](https://www.google.com/search?q=docs/SECURITY.md)):
+Enforced policy (details in [`docs/SECURITY.md`](docs/SECURITY.md)):
 
 - **No secrets or live network**: the workflow does not define `ALLOW_MAINNET`, `RPC_URL`, or `PRIVATE_KEY` — contract test cases are skipped (opt-in via environment), and no published artifact can contain a private key.
 - **Always upload reports**: `playwright-report/`, `test-results/` (traces, screenshots, and failure videos), and `results/junit.xml` are uploaded with `if: always()` even if the suite fails; 7-day retention.
@@ -91,7 +90,7 @@ To diagnose a CI failure: download the `test-results` (trace/screenshot/video) o
 ## Diagnostics
 
 - **Local**: `npx playwright show-report` opens the HTML report from the latest run; failure artifacts are saved in `test-results/` (`retain-on-failure`: trace, screenshot, and video) alongside `error-context.md`.
-- **JUnit**: `results/junit.xml` is generated only when `CI=true` (GitHub Actions sets this automatically; see [CI](https://www.google.com/search?q=%23ci-github-actions)).
+- **JUnit**: `results/junit.xml` is generated only when `CI=true` (GitHub Actions sets this automatically; see [CI](#ci-github-actions)).
 - **Silent errors**: every `BasePage` collects console errors and `pageerror` events — specs end with `expectNoPageErrors()` so a DApp error fails the test instead of going unnoticed.
 - **Timeouts and sanitization** (`forbidOnly`, retries) are controlled from `src/config/env.ts` and `playwright.config.ts`.
 
@@ -179,7 +178,6 @@ tests/unit/env.spec.ts       # config and security guards (18 cases)
 tests/unit/adapters.spec.ts  # adapter contract (5 cases)
 tests/api/token-prices.spec.ts # price client contract (19 cases + 1 contract test)
 tests/api/rpc-jsonrpc.spec.ts  # JSON-RPC client contract (11 cases)
-
 ```
 
 ## Determinism
